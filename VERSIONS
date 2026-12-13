@@ -5,14 +5,24 @@ ChuMP VERSIONS log
 =====
 Infinite chump
 
+(updated) update libcurl to 8.23.0 and enable native CA in libcurl
+    * Due to some changes in Stanford certificate authority recently
+      (I don't really know what specifically), libcurl was failing to
+      download files with the error: "SSL peer certificate or SSH
+      remote key was not OK".  Enabled native CA to let the OS manage
+      this automatically ( (https://curl.se/docs/sslcerts.html). This
+      is only in curl >= 8.17.0 so needed upgrade from curl 8.8.0.
 (fixed) minor security issue when downloading files.
-	* when installing a package, chump would create a temporary directory to download
-	  a file to, upon succesful download it would then be copied to the `.packages` dir.
-	  previously, this was using tmpnam(3) which has been deprecated because of security
-      concerns. now chump uses the recommended "fs::create_directories"
+    * when installing a package, chump would create a temporary
+      directory to download a file to, upon succesful download it
+      would then be copied to the `.packages` dir.  previously, this
+      was using tmpnam(3) which has been deprecated because of
+      security concerns. now chump uses the recommended
+      "fs::create_directories"
 (improved) made chump cli output formatting more consistent
 (improved) added OS architecture and ChucK version to info messages
-	   when a package isn't available on the specific system configuration
+	   when a package isn't available on the specific system
+	   configuration
 
 0.0.3
 =====
