@@ -17,7 +17,21 @@ libcurl_dep = subproject('curl',
     default_options: [
         'prefer_static=true',
         'http2=disabled',
-        'idn=disabled'
+        'idn=disabled',
+        # Don't let curl pick up optional system/homebrew libraries
+        # that could potentially be dynamically linked
+        'zstd=disabled',
+        'brotli=disabled',
+        'ssh=disabled',
+        'gss-api=disabled',
+        'gsasl=disabled',
+        'psl=disabled',
+        'ldap=disabled',
+        'ldaps=disabled',
+	'apple-sectrust=enabled',
+        # Don't build or run curl's own test suites with `meson test`.
+        'tests=disabled',
+        'unittests=disabled',
     ],
     required: true
 ).get_variable('curl_dep')

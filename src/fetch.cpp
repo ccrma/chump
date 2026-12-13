@@ -132,6 +132,11 @@ bool Fetch::fetch(std::string url, fs::path dir, Package package,
     // Set URL
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
 
+    // use the operating system's native certificate authority (CA) store for
+    // certificate validation. if previous CA store methods fail, it will fallback
+    // on this option.
+    curl_easy_setopt(curl, CURLOPT_SSL_OPTIONS, CURLSSLOPT_NATIVE_CA);
+
     // Set callback function to write data
     curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, write_data);
 
@@ -239,6 +244,11 @@ bool Fetch::fetch_manifest(std::string url, fs::path dir) {
     // Set URL
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
 
+    // use the operating system's native certificate authority (CA) store for
+    // certificate validation. if previous CA store methods fail, it will fallback
+    // on this option.
+    curl_easy_setopt(curl, CURLOPT_SSL_OPTIONS, CURLSSLOPT_NATIVE_CA);
+
     // Set callback function to write data
     curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, write_data);
 
@@ -295,7 +305,7 @@ optional<int> Fetch::fetch_newest_manifest_version(string url) {
     return {};
   }
 
-  CURL *curl_handle;
+  CURL *curl;
   CURLcode res;
 
   std::string chunk;
@@ -303,23 +313,28 @@ optional<int> Fetch::fetch_newest_manifest_version(string url) {
   curl_global_init(CURL_GLOBAL_ALL);
 
   /* init the curl session */
-  curl_handle = curl_easy_init();
+  curl = curl_easy_init();
 
   /* specify URL to get */
-  curl_easy_setopt(curl_handle, CURLOPT_URL, url.c_str());
+  curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
 
   /* send all data to this function  */
-  curl_easy_setopt(curl_handle, CURLOPT_WRITEFUNCTION, WriteMemoryCallback);
+  curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, WriteMemoryCallback);
 
   /* we pass our 'chunk' struct to the callback function */
-  curl_easy_setopt(curl_handle, CURLOPT_WRITEDATA, &chunk);
+  curl_easy_setopt(curl, CURLOPT_WRITEDATA, &chunk);
 
   /* some servers do not like requests that are made without a user-agent
      field, so we provide one */
-  curl_easy_setopt(curl_handle, CURLOPT_USERAGENT, "libcurl-agent/1.0");
+  curl_easy_setopt(curl, CURLOPT_USERAGENT, "libcurl-agent/1.0");
+
+  // use the operating system's native certificate authority (CA) store for
+  // certificate validation. if previous CA store methods fail, it will fallback
+  // on this option.
+  curl_easy_setopt(curl, CURLOPT_SSL_OPTIONS, CURLSSLOPT_NATIVE_CA);
 
   /* get it! */
-  res = curl_easy_perform(curl_handle);
+  res = curl_easy_perform(curl);
 
   /* check for errors */
   if (res != CURLE_OK) {
@@ -329,7 +344,7 @@ optional<int> Fetch::fetch_newest_manifest_version(string url) {
   }
 
   /* cleanup curl stuff */
-  curl_easy_cleanup(curl_handle);
+  curl_easy_cleanup(curl);
 
   // free(chunk.memory);
 
