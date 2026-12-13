@@ -133,8 +133,8 @@ bool Fetch::fetch(std::string url, fs::path dir, Package package,
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
 
     // use the operating system's native certificate authority (CA) store for
-    // certificate validation. if previous CA store methods fail, it will fallback
-    // on this option.
+    // certificate validation. if previous CA store methods fail, it will
+    // fallback on this option.
     curl_easy_setopt(curl, CURLOPT_SSL_OPTIONS, CURLSSLOPT_NATIVE_CA);
 
     // Set callback function to write data
@@ -245,8 +245,8 @@ bool Fetch::fetch_manifest(std::string url, fs::path dir) {
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
 
     // use the operating system's native certificate authority (CA) store for
-    // certificate validation. if previous CA store methods fail, it will fallback
-    // on this option.
+    // certificate validation. if previous CA store methods fail, it will
+    // fallback on this option.
     curl_easy_setopt(curl, CURLOPT_SSL_OPTIONS, CURLSSLOPT_NATIVE_CA);
 
     // Set callback function to write data
