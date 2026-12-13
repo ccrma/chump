@@ -13,13 +13,12 @@ nlohmann_json_dep = subproject('nlohmann_json').get_variable('nlohmann_json_dep'
 openssl_dep = subproject('openssl', default_options: ['prefer_static=true'], required: true).get_variable('openssl_dep')
 zlib_dep = subproject('zlib', default_options: ['prefer_static=true'], required: true).get_variable('zlib_dep')
 
-libcurl_dep = subproject('curl',
-    default_options: [
+libcurl_options = [
         'prefer_static=true',
         'http2=disabled',
         'idn=disabled',
-        # Don't let curl pick up optional system/homebrew libraries that
-        # would end up dynamically linked into the executable.
+        # Don't let curl pick up optional system/homebrew libraries
+        # that could potentially end up dynamically linked
         'zstd=disabled',
         'brotli=disabled',
         'ssh=disabled',
@@ -28,11 +27,18 @@ libcurl_dep = subproject('curl',
         'psl=disabled',
         'ldap=disabled',
         'ldaps=disabled',
-        'rtmp=disabled',
         # Don't build or run curl's own test suites with `meson test`.
         'tests=disabled',
         'unittests=disabled',
-    ],
+    ]
+
+# for automatically handling CAs on mac
+if host_machine.system() == 'darwin'
+   libcurl_options += 'apple-sectrust=enabled'
+endif
+
+libcurl_dep = subproject('curl',
+    default_options: libcurl_options,
     required: true
 ).get_variable('curl_dep')
 
