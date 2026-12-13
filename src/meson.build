@@ -18,7 +18,7 @@ libcurl_options = [
         'http2=disabled',
         'idn=disabled',
         # Don't let curl pick up optional system/homebrew libraries
-        # that could potentially be dynamically linked
+        # that could potentially end up dynamically linked
         'zstd=disabled',
         'brotli=disabled',
         'ssh=disabled',
@@ -46,10 +46,17 @@ minizip_dep = subproject('minizip-ng',
     default_options: [
         'prefer_static=true',
         'zstd=disabled',
-        'lzma=disabled'
+        'lzma=disabled',
+        'bzip2=disabled',
+        'iconv=disabled',
     ],
     required: true
 ).get_variable('minizip_ng_dep')
+
+libsolv_subproj = subproject('libsolv')
+
+libsolv_dep = libsolv_subproj.get_variable('libsolv_dep')
+libsolvext_dep = libsolv_subproj.get_variable('libsolvext_dep')
 
 cheaders_proj = subproject('cheaders')
 cheaders_dep = cheaders_proj.get_variable('cheaders_dep')
@@ -58,10 +65,10 @@ chump_lib = static_library(
   'chump_lib',
   sources: chump_lib_sources,
   include_directories : inc,
-  dependencies : [nlohmann_json_dep, libcurl_dep, openssl_dep, minizip_dep, cheaders_dep, zlib_dep],
+  dependencies : [nlohmann_json_dep, libcurl_dep, openssl_dep, minizip_dep, cheaders_dep, zlib_dep, libsolv_dep],
 )
 
 chump_lib_dep = declare_dependency(
-  dependencies: [nlohmann_json_dep, libcurl_dep, openssl_dep, minizip_dep, cheaders_dep, zlib_dep],
+  dependencies: [nlohmann_json_dep, libcurl_dep, openssl_dep, minizip_dep, cheaders_dep, zlib_dep, libsolv_dep],
   include_directories : inc,
   link_with : chump_lib)
