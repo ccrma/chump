@@ -85,7 +85,6 @@ Manager::install_with_deps(const vector<string> packageNames, bool update) {
   queue_init(&job);
 
   std::unordered_set<Id> requestedPackages;
-
   DEBUG("Installing the following packages:");
   for (auto packageName : packageNames) {
     // parse packages here
@@ -620,6 +619,9 @@ optional<fs::path> Manager::fetch_to_tmp(string packageName, bool isDep) {
 
 bool Manager::install(string packageName, fs::path tmp_dir) {
   auto [name, version_string] = parsePackageName(packageName);
+
+  std::cout << chumpPrepend() << TC::blue("installing package", TRUE) << ": "
+            << packageStr(name, version_string) << "\n";
 
   // if there is already a packages/PACKAGE directory, error out and tell the
   // user to call update
