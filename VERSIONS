@@ -1,9 +1,10 @@
 ------------------
 ChuMP VERSIONS log
 ------------------
-0.0.4
+
+0.0.5
 =====
-Infinite chump
+The chump also rises
 
 (updated) update libcurl to 8.23.0 and enable native CA in libcurl
     * Due to some changes in Stanford certificate authority recently
@@ -12,6 +13,11 @@ Infinite chump
       remote key was not OK".  Enabled native CA to let the OS manage
       this automatically ( (https://curl.se/docs/sslcerts.html). This
       is only in curl >= 8.17.0 so needed upgrade from curl 8.8.0.
+
+0.0.4
+=====
+Infinite chump
+
 (fixed) minor security issue when downloading files.
     * when installing a package, chump would create a temporary
       directory to download a file to, upon succesful download it
@@ -55,3 +61,7 @@ A chump is born!
 
 === Potential Future Version Names ===
 - No country for old chumps
+- The chump at the end of the universe
+- One thousand and one chumps
+- Quatuor pour la fin du chumps
+- A clockwork chump
