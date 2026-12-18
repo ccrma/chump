@@ -19,24 +19,24 @@ build-release-mac:
 	meson setup --buildtype=release builddir-release --backend xcode
 
 setup-mac-x86_64:
-	meson setup --buildtype=release --cross-file cross/x86_64-macos.txt builddir-x86_64
+	meson setup --buildtype=release --cross-file cross/x86_64-macos.txt --force-fallback-for=catch2 builddir-x86_64
 
 setup-mac-arm64:
-	meson setup --buildtype=release --cross-file cross/arm64-macos.txt builddir-arm64
+	meson setup --buildtype=release --cross-file cross/arm64-macos.txt --force-fallback-for=catch2 builddir-arm64
 
 # on mac, this is intended to avoid link errors with installed Homebrew libraries
 # usage: `make brew-unlink` BEFORE setup; may require `make clean-all`
 brew-unlink:
-	brew unlink brotli
-	brew unlink zstd
-	brew unlink libidn2
+	-brew unlink brotli
+	-brew unlink zstd
+	-brew unlink libidn2
 
 # on mac, this is intended to avoid link errors with installed Homebrew libraries
 # usage: `make brew-link` AFTER building
 brew-link:
-	brew link brotli
-	brew link zstd
-	brew link libidn2
+	-brew link brotli
+	-brew link zstd
+	-brew link libidn2
 
 build-mac-x86_64: setup-mac-x86_64
 	meson compile -C builddir-x86_64
