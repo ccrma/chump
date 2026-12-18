@@ -13,6 +13,7 @@ The chump also rises
       remote key was not OK".  Enabled native CA to let the OS manage
       this automatically ( (https://curl.se/docs/sslcerts.html). This
       is only in curl >= 8.17.0 so needed upgrade from curl 8.8.0.
+(fixed) macos build now properly sets mac version minimumim to macos 12.
 
 0.0.4
 =====
